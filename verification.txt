@@ -1,0 +1,24 @@
+Balanced clopen transport instances 1667391
+Maximal separated subsets of cyclic intervals 573
+Cyclic boundary comparisons 44928
+Exact mixtures of column types 7488
+Negative control with moving prefixes True
+Exact rational projections with positive barycentric weights 729
+Equivariant skew and replacement identities 46656
+Radial boundary checks 3888
+Nonfixed signed-square samples 1120
+Finite endpoint incidence pairs 160
+Marked motion checks 3570
+Orbit-inclusion residue tests 25600
+Signed visit changes 113750
+Integer power tests 6400
+Speedup sign tests 19200
+Power-restricted entropy mark comparisons 65536
+Supplementary tests for alternative finite word constructions
+Maximal separated cut systems 22810
+Column repair and tolerance bounds 374220
+Explicit binary word repairs 18432
+Word lengths after two extensions [24, 2628]
+Left action identities 7884
+Internal frequency comparisons 186
+Repeated-window lower bounds 228

@@ -1,0 +1,622 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\grp}{E_{\mathrm{grp}}}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\conj}{\mathrel{\simeq_{\rm top}}}
+\newcommand{\cl}{\overline}
+\hypersetup{pdftitle={Universal conjugacy of minimal homeomorphisms on a fixed compact space},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Universal conjugacy of minimal homeomorphisms\\on a fixed compact space\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+15 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+We answer a question of Dai, Deng, Shi, Wu and Yang by constructing a single compact metric space on which conjugacy of minimal homeomorphisms has the universal Polish group orbit degree. We fix a probability on this space as well. At each entropy, from zero to infinity, the full degree occurs among strictly ergodic models of one probability system mixing of all orders. The models depend jointly in a Borel way on the entropy and an input compactum. A homeomorphism carrying orbits of one power into orbits of another detects equality of the entropies, homeomorphism of the compacta and divisibility of the exponents. Two visits to a singular set record the input in a limiting map of a Hilbert cube. To keep the probability fixed we construct strictly ergodic models retaining a profinite action and realizing exactly the rational clopen values.
+
+\section{What the motion of a component can record}
+
+Can conjugacy of minimal homeomorphisms on a single compact metric space be as complicated as the universal orbit relation of Polish group actions? Dai, Deng, Shi, Wu and Yang \cite[Theorem 1.1 and Section 7]{dai} established this degree when the space may vary and asked the fixed-space question. In their examples each nondegenerate connected component determines the input compactum. A construction of this kind faces an immediate obstacle on one space. A conjugacy invariant read from the topology of the space alone takes just one value.
+
+Suppose instead that two intervals approach the same limiting interval and that an iterate carries the first onto the second. The limiting motion could be the identity or a map with just three fixed points. The intervals look the same in either case. To use this distinction one must recognize the limiting motion after forgetting the parametrizations, the choice of intervals and even the return times.
+
+We realize this idea with Hilbert cubes. We use two ingredients of \cite[Sections 3--5]{dai}, a finite matching derived from a measure-preserving extension and a Cantor system whose symmetries implement the resulting permutations. In their graph construction a base orbit visits the singular set at most once. Here it can visit twice. At one visit a coordinate of a cube is visible, and at the other a second coordinate appears. The graph relating the two records the input.
+
+All spaces are metrizable. Write $Q=[0,1]^{\NN}$, $\KK(Q)$ for the nonempty compact subsets of $Q$ with the Vietoris topology, and $\cong$ for homeomorphism. Give $\Homeo(Y)$ for compact $Y$ the topology of uniform convergence of maps and inverses. A homeomorphism is \emph{minimal} if each orbit $\Orb_T(y)=\{T^ny:n\in\ZZ\}$ is dense. Write $\conj$ for topological conjugacy and $T\preceq S$ if some homeomorphism $J$ satisfies
+\[
+             J[\Orb_T(y)]\subseteq \Orb_S(Jy) \qquad(y\in Y).
+\]
+The time change is unrestricted. For a positive speedup $T\preceq_+ S$ we require $JTy=S^{a(y)}Jy$ with $a(y)$ a positive integer at every point, as in Ash's definition for Cantor systems \cite[Definition 3.1]{ash}.
+
+Let $\Homeo(Y,\nu)$ be the closed subgroup preserving a Borel probability $\nu$. A system is \emph{strictly ergodic} if it is minimal and uniquely ergodic. Mixing of all orders means that for every $r\ge2$ and measurable $A_1,\dots,A_r$,
+\[
+  \nu\left(\bigcap_{i=1}^r T^{-n_i} A_i\right)
+   \longrightarrow\prod_{i=1}^r\nu(A_i)
+   \quad\text{as }\min_{i\ne j}|n_i-n_j|\longrightarrow\infty .
+\]
+For a probability of full support this gives topological mixing of every order by taking nonempty open sets. Measure isomorphisms are taken modulo null sets. We use natural logarithms for entropy.
+
+\begin{theorem}\label{main}
+There are a compact space $Y$, a full-support atomless probability $\nu$ on $Y$ and a Borel map
+\[
+       [0,\infty]\times\KK(Q)\longrightarrow\Homeo(Y,\nu),
+       \qquad (h,K)\longmapsto T_{h,K},
+\]
+with the following properties.
+\begin{enumerate}
+\item Every nonzero power of $T_{h,K}$ is strictly ergodic with invariant probability $\nu$ and mixing of all orders. The topological and measure entropies of $T_{h,K}$ are both $h$. For each $h>0$, including infinity, the $T_{h,K}$ are measure isomorphic to one Bernoulli shift. At $h=0$ all the maps and their nonzero powers are mutually measure isomorphic.
+\item Every nondegenerate component of $Y$ is a Hilbert cube. The singleton components form a dense $G_\delta$ of full measure. On this set all the $T_{h,K}$ with a given $h$ are topologically conjugate. The measures of clopen sets range over exactly $\mathbb Q\cap[0,1]$.
+\item For $h,k\in[0,\infty]$, $K,L\in\KK(Q)$ and nonzero integers $p,q$,
+\begin{align*}
+ T_{h,K}^p\preceq T_{k,L}^q
+ &\ \Longleftrightarrow\ h=k,\quad K\cong L,\quad q\mid p,\\
+ T_{h,K}^p\preceq_+ T_{k,L}^q
+ &\ \Longleftrightarrow\ h=k,\quad K\cong L,\quad p/q\in\ZZ_{>0},\\
+ T_{h,K}^p\conj T_{k,L}^q
+ &\ \Longleftrightarrow\ h=k,\quad K\cong L,\quad p=q.
+\end{align*}
+The answers are unchanged if $J$ must preserve $\nu$.
+\end{enumerate}
+\end{theorem}
+
+For example, $T_{0,K}^6\preceq T_{0,K}^2$ holds without changing coordinates. The two maps are measurably isomorphic. Even so, no homeomorphism carries the orbits of the second into those of the first. We will mark infinitely many returns with times congruent to two modulo six. A homeomorphism may change all these times. The mark persists.
+
+A Borel reduction of one equivalence relation to another is a Borel map preserving and reflecting equivalence. Let $\grp$ denote an orbit relation universal under Borel reduction among Borel actions of Polish groups. By Zielinski's theorem \cite[Theorem 1]{ziel}, $\grp$ reduces to homeomorphism on $\KK(Q)$. Minimality is a $G_\delta$ condition on $\Homeo(Y)$. For each nonempty member of a countable base, finitely many of its iterates must cover $Y$, an open condition for a fixed finite list.
+
+\begin{corollary}\label{cor}
+On $Y$ conjugacy of minimal homeomorphisms is Borel bireducible with $\grp$. Orbit equivalence, where a homeomorphism must carry orbits onto orbits, admits a Borel reduction of $\grp$ to it.
+
+For each $h\in[0,\infty]$ both conclusions hold on the Borel class of strictly ergodic homeomorphisms with invariant probability $\nu$ realizing the single probability system of entropy $h$ in Theorem~\ref{main}.
+\end{corollary}
+
+\begin{proof}
+For the lower bounds take $p=q=1$ in Theorem~\ref{main}. For orbit equivalence use that a conjugacy maps orbits onto orbits and that mapping onto implies inclusion. For the upper bounds on conjugacy use the conjugation action of $\Homeo(Y)$ in the first case and $\Homeo(Y,\nu)$ in the second. In the second case every conjugacy preserves $\nu$ by uniqueness.
+
+The graph of invariant probabilities is closed, with compact second coordinate. Thus the existence of two invariant probabilities at distance at least $1/n$ in a fixed compatible metric is closed. To prescribe the measure isomorphism type use the Polish group $\operatorname{Aut}(Y,\nu)$ of invertible probability transformations modulo null sets with its weak topology \cite[Chapter I]{kechg}. The natural homomorphism from $\Homeo(Y,\nu)$ is continuous by approximation of indicators in $L^1$ by continuous functions. The conjugacy class of the chosen transformation is the continuous injective image of the Polish coset space modulo its closed centralizer. It is Borel by the Lusin--Souslin theorem \cite[Theorem 15.1]{kech}. Take its inverse image.
+\end{proof}
+
+Our space is a \emph{cantoroid}, a compact space without isolated points whose singleton components are dense. Vejnar's Borel bound for minimal conjugacy on tame cantoroids other than Cantor space \cite[Theorem 4.6]{vej} requires only finitely many components of diameter at least $\epsilon$ for each $\epsilon>0$. Here entire Cantor families of cubes have diameter bounded away from zero. Vejnar's Question 1.2 on the infinite-dimensional torus \cite{vej} remains separate. On the two-dimensional torus Peng \cite[Theorem 1.3]{peng} proved nonclassifiability by countable structures. For orbit equivalence on Cantor minimal systems the degree is that of isomorphism of countable graphs \cite{mell}.
+
+Keeping the measure fixed introduces an obstruction before the cubes are even attached. Consider two uniquely ergodic Cantor models, one with a clopen of irrational measure and one with only rational clopen values. A homeomorphism transporting one measure to the other is impossible. Connected fibers will leave all clopen values unchanged. Section~\ref{modelsec} gives a version of the Jewett--Krieger construction in which successive finite distributions are made rational and then preserved exactly. Section~\ref{gluesec} explains why a common set of clopen values suffices even after the cubes have been attached.
+
+\section{Matching the large components and the measure}\label{gluesec}
+
+A Cantor space is a nonempty compact, perfect, zero-dimensional metrizable space. Following Akin \cite{akin}, call a full-support atomless probability on such a space \emph{good} if, whenever two clopen sets have different measures, a clopen subset of the larger in measure realizes the smaller value. Its \emph{clopen values} are the measures of all its clopen sets.
+
+Suppose a compact space projects onto a Cantor space with connected fibers. Every clopen is a union of whole fibers and projects to a clopen, since the projection is closed. Thus a probability projecting to a good one has the same clopen comparison property. In particular clopens of equal measure on two spaces with the same good clopen values can be subdivided in tandem. Given finite clopen partitions on the two sides, split off the smaller of the first two parts in measure, pair it and continue. At each step a part on at least one side is exhausted.
+
+\begin{lemma}\label{glue}
+Let $\pi:Z\to X$ be a continuous surjection from a compact space onto a Cantor space. Suppose $C_1,C_2,\ldots$ are disjoint closed nowhere dense Cantor subsets of $X$ with dense union. Assume that
+\begin{enumerate}
+\item the fibers over $X\setminus\bigcup_i C_i$ are singletons and form a dense subset of $Z$,
+\item over $C_i$ the projection is homeomorphic to $C_i\times Q\to C_i$, and
+\item $\sup_{x\in C_i}\diam\pi^{-1}(x)\to0$.
+\end{enumerate}
+Any two compact spaces $Z,Z'$ with such presentations are homeomorphic. Moreover, suppose each carries a full-support probability, denoted by $\nu,\nu'$, giving full measure to the singleton fibers. If their projections are good with the same clopen values, the homeomorphism can preserve the probabilities.
+\end{lemma}
+
+\begin{proof}
+It suffices to prove the measured assertion. Indeed, given the $C_i$ we can put a fair binary Cantor probability on $X$ for which all $C_i$ are null. At stage $n$ split each earlier clopen cell into $2^{k_n}$ nonempty clopens for one common $k_n\ge1$, of diameter below $2^{-n}$ and with a fraction less than $2^{-n}$ meeting $\bigcup_{i\le n}C_i$. Start with a finite partition of the right mesh containing a cell off that union, then split the latter as often as needed. Giving equal weight to the children yields a good probability with all dyadic clopen values in $[0,1]$. Lift it through the unique points over the complement of the union. This inverse is continuous there by compactness. The lifted probability has full support by density of the singleton fibers and closedness of the projection.
+
+In the measured case match clopens $U\subseteq Z$ and $U'\subseteq Z'$ of equal positive measure, starting with the two whole spaces. Choose the least index $i$ for which $C_i$ meets $\pi U$ and the analogous $i'$ on the other side. Put
+\[
+ A=U\cap\pi^{-1}(C_i),\qquad A'=U'\cap(\pi')^{-1}(C'_{i'}).
+\]
+They are null closed sets, each homeomorphic to the product of a Cantor space with $Q$. Fix any homeomorphism $a:A\to A'$. We will subdivide their complements in $U,U'$ into matched clopens of equal measures. For any prescribed $\delta>0$ the base diameters of the parts will be below $\delta$. We also require that whenever $z_n\to z\in A$, any sequence chosen in the parts matching those of the $z_n\in U\setminus A$ tends to $a(z)$.
+
+The issue is local balance of mass. A small region near one end of a cube can carry more mass than its counterpart near the image end. We reserve equal amounts close to the graph of $a$. A discrepancy can then be passed along short steps, with each point moving only one step.
+
+At scale $\epsilon=2^{-n}$ cover the graph of $a$ by finitely many relatively open sets of diameter below $\epsilon$ in the maximum metric. Use nonempty sets and choose one representative $(z_i,z'_i)$ from each, using new indices for this cover. Join indices when their sets meet. Each connected component of this finite graph determines a clopen piece of $A$ and its corresponding piece of $A'$. Those pieces are unions of whole fibers by connectedness. At successive scales require the covers to refine the preceding partitions into pieces. We construct matched clopen neighborhoods of the pieces, each lying inside the core of its parent as defined below. Initially the parent cores are $U,U'$.
+
+Work with a single piece and its corresponding piece. Start with disjoint clopen neighborhoods for different pieces, close enough that every point is within $\epsilon$ of its piece and every fiber therein outside the piece has diameter below $\epsilon$. To do so, exclude the other families in a sufficiently long finite initial list by condition 3 and use closedness of the projection. Near each representative choose a clopen $R_i$ disjoint from $A$, within $\epsilon$ of $z_i$, and do the same for $R'_i$. The clopens on each side can be taken disjoint and nonempty. Indeed each open neighborhood contains a singleton fiber, hence a nonempty clopen by closedness of the projection. We may also leave an extra such clopen on each side. By comparison, trim all the $R_i,R'_i$ to a common positive measure $\alpha$.
+
+Choose a clopen core $V$ around the piece and a corresponding core $V'$ around its image, disjoint from the reserved sets, with
+\[
+                \nu(V)=\nu'(V')<\alpha/10 .
+\]
+For this, take neighborhoods of the null pieces with measures below both $\alpha/10$ and the two extra clopen measures, avoiding all reserved and extra clopens. The difference of the measures is a clopen value by comparison, so enlarge the smaller neighborhood by that amount from its extra clopen. The neighborhood at this stage consists of the core together with the reserved clopens. This completes the recursion.
+
+For each piece, remove from its core all the next-stage neighborhoods there. The two remainders have equal measure less than $\alpha/10$. Divide the first remainder into clopens $D_i$ within $3\epsilon$ of $z_i$, allowing empty pieces, and similarly form $D'_i$. Indeed every point of the remainder lies within $2\epsilon$ of some representative, and every fiber has diameter below $\epsilon$. Closedness of the projection and a finite clopen refinement in the base give the division.
+
+Write $d_i=\nu(D_i)$ and $d'_i=\nu'(D'_i)$. Match $D_i$ to a part of $R'_i$ and $D'_i$ to a part of $R_i$. The unused source and target amounts at index $i$ are $\alpha-d'_i$ and $\alpha-d_i$. Root a spanning tree of this connected component of the graph. Across each edge from a subtree $J$ to its parent send the signed excess
+\[
+                     \sum_{i\in J}(d_i-d'_i).
+\]
+A positive amount pairs source mass at the child with target mass at the parent, and a negative amount pairs in the reverse direction. Each absolute amount is a clopen value, being the difference of two clopen measures. At each vertex the sum of the absolute amounts on the child edges is below $\alpha/5$ by disjointness of the child subtrees. The parent edge costs less than $\alpha/10$. Therefore all these transfers fit and can be made with clopens by comparison. The remaining amounts at corresponding vertices agree by the flow balance, including at the root, where total excess is zero. Pair the remainders there as well.
+
+Every pair of clopens just formed lies within $4\epsilon$ of one point of the graph of $a$ in the product metric, since adjacent representatives are within $2\epsilon$ of one another. The part outside the first-stage neighborhoods may be paired without a distance restriction. Subdivide each pair in tandem using base partitions of mesh below $\delta$. The resulting countably many pairs exhaust the complements of $A,A'$ since the neighborhoods shrink to those sets. Only finitely many pairs come from each stage, so the required convergence at $A$ follows from the graph estimate and continuity of $a$.
+
+Repeat in every matched clopen pair with $\delta=2^{-k}$ at recursion depth $k$. Along an infinite chain the nested compact sets project to one point on each side. Both points are outside all exceptional families since the least index met increases strictly. The two intersections upstairs are thus singletons. Match them. This gives a continuous bijection, by the convergence property at each attached piece and the nested singleton intersections elsewhere. It is measure preserving. Indeed the attached pieces form a countable null union, and the remaining points are distinguished by the countable family of matched clopens. On this complement the nested clopens form a base and their measures agree. Compactness finishes the proof.
+\end{proof}
+
+The distinction between a null sequence of families and a null sequence of components is essential. Condition 3 leaves room for many distinct cubes to converge to another cube inside just one family.
+
+\section{A compactum in the limiting map}\label{local}
+
+Let $I=[0,1]$ and $A=Q\times I$, with product Lebesgue probability on $A$. Give $Q$ a compatible metric of diameter at most one. For a compactum $K\in\KK(Q)$ put
+\[
+  d_K(x,u)=u+\operatorname{dist}(x,K),\qquad
+  D_K=\{(a,t)\in A\times[-2,2]: |t|\le d_K(a)\}.
+\]
+The interval over $a$ collapses precisely on $K\times\{0\}$. We use its normalized coordinate through the quotient
+\[
+  W=A\times[-1,1],\qquad
+  q_K(a,v)=(a,d_K(a)v).
+\]
+We need a countable family of motions of this interval. For each integer $s\ge1$ divide $[-1,1]$ into $s$ equal closed subintervals with disjoint interiors. On each subinterval let $\phi_s$ be the affine rescaling of $v\mapsto v|v|$ on $[-1,1]$. Adjacent formulas agree at the common endpoint. Put
+\[
+              h_{K,s}q_K(a,v)=q_K(a,\phi_s(v)).
+\]
+The map of $W$ on the right and its inverse preserve the collapsed fibers, so both descend. As $s\to\infty$, $h_{K,s}$ and its inverse tend uniformly to the identity, since $\phi_s$ and its inverse move points by at most $2/s$. In particular the family of these maps is equicontinuous.
+
+\begin{lemma}\label{code}
+Each $D_K$ is homeomorphic to $Q$. Suppose a homeomorphism $D_K\to D_L$ conjugates $h_{K,s}$ to $h_{L,t}^\epsilon$ for some $s,t\ge1$ and $\epsilon\in\{-1,1\}$. Then $s=t$, $\epsilon=1$ and $K\cong L$.
+\end{lemma}
+
+\begin{proof}
+For fixed $x$ the region in the $(u,t)$ plane is the polygon
+\[
+       0\le u\le 1,\qquad |t|\le u+b,\qquad b=\operatorname{dist}(x,K).
+\]
+All these polygons have the common interior point $(1/2,0)$. Their radial lengths about this point vary continuously with $b$ and the direction, including at $b=0$. Indeed the reciprocal radial length in the unit direction $(r,s)$ is
+\[
+          \max\{2|r|,(|s|-r)/(1/2+b)\}.
+\]
+Radial rescaling identifies $D_K$ with $Q$ times a closed disk, hence with $Q$.
+
+For a homeomorphism $h$ consider the ordered pairs
+\[
+       \mathcal R(h)=
+       \left\{\left(\lim_{n\to\infty}h^{-n}z,
+                         \lim_{n\to\infty}h^nz\right):hz\ne z\right\},
+\]
+where both limits must exist. View this as a directed graph on the union of its two projections. For $h_{K,s}$, every noncollapsed interval contributes one connected component of the underlying undirected graph. Its vertices are the $s+1$ endpoints and the $s$ midpoints of the subdivision in the normalized coordinate. Each subinterval contributes two arrows, from its two endpoints to its midpoint. Indeed, on either side of the midpoint the forward iterates approach that midpoint and the backward iterates approach the endpoint on the same side. Collapsed intervals contribute no vertices.
+
+Thus each undirected path has $2s$ edges and both of its endpoints are sources. The length determines $s$, and reversing the arrows would turn both endpoints into sinks. This excludes inversion. The intersection of the closures of the two projections of $\mathcal R(h_{K,s})$ is
+\[
+                 \{((x,0),0):x\in K\}.
+\]
+Indeed the two finite lists of normalized coordinates are disjoint away from collapse. Points with $u>0$ approach every collapsed interval. A conjugacy carries this intersection onto its counterpart for $L$.
+\end{proof}
+
+We will need conjugacies which can be approximated by permutations chosen independently at each scale. Give $W$ product probability, with normalized length on its last factor. Fix for each $r\ge1$ a finite Borel partition into $N_r\ge3$ cells of equal mass with mesh tending to zero as $r\to\infty$. Equal subdivisions of finitely many initial coordinates give such partitions. Choose representatives $w_{r,i}$ in the cells and set
+\[
+                p^K_{r,i}=q_K(w_{r,i})\qquad (1\le i\le N_r).
+\]
+Their covering radii in $D_K$ tend to zero by uniform continuity.
+
+\begin{lemma}\label{perm}
+If $K\cong L$, there are a homeomorphism $R:D_K\to D_L$ and permutations $\sigma_r\in S_{N_r}$ such that
+\[
+      R h_{K,s}=h_{L,s} R\quad(s\ge1),\qquad
+      \max_{1\le i\le N_r}d\big(Rp^K_{r,i},p^L_{r,\sigma_r(i)}\big)\longrightarrow0.
+\]
+\end{lemma}
+
+\begin{proof}
+The copies of $K,L$ in the face $Q\times\{0\}$ of $A$ are null $Z$-sets. Maps arbitrarily close to the identity can miss this entire face by moving the last coordinate slightly inward. By the extension theorem of Oxtoby and Prasad \cite[Theorem 4]{op}, a homeomorphism of these copies extends to a product-measure-preserving homeomorphism $r_0$ of $A$. Thus $r_0\times\id$ on $W$ descends through $q_K,q_L$ to a homeomorphism $R$ as required by the first identity.
+
+For each $r$ join two cells if the image of the first under $r_0\times\id$ meets the second. Equal masses give Hall's condition by taking the measure of a union of cells. A perfect matching gives $\sigma_r$. The distance between the image of a representative and the matched representative upstairs is bounded by the sum of the two diameters, one taken after applying $r_0\times\id$. Both tend uniformly to zero. Apply $q_L$ to conclude.
+\end{proof}
+
+\section{A strictly ergodic model with rational clopen values}\label{modelsec}
+
+Write $G_i=\prod_{j=1}^i S_{N_j}$ and $G=\prod_{j\ge1}S_{N_j}$ with its product topology and Haar probability $m_G$. The cardinalities $N_j$ tend to infinity by the mesh condition. Write $[g]_i$ for the projection onto $G_i$.
+
+\begin{proposition}\label{base}
+Let $(Z,\lambda,V)$ be an aperiodic invertible probability system on a standard Borel space. Suppose the measurable skew product
+\[
+               R(z,g)=(Vz,g\,b(z))\quad\text{on }Z\times G
+\]
+is ergodic for $\lambda\times m_G$. There are a Cantor minimal system $(B,S)$ and a continuous $c:B\to G$ such that
+\[
+               T(x,g)=(Sx,g\,c(x))\quad\text{on }X=B\times G
+\]
+is strictly ergodic and measure isomorphic to $R$ by an isomorphism respecting the left $G$-actions. The invariant probability of $T$ has clopen values $\mathbb Q\cap[0,1]$.
+
+The construction is Borel in standard Borel families of such data. Here $Z$ may be a Borel subspace varying inside a fixed standard Borel space, $\lambda$ is a probability kernel and $V,b$ are jointly Borel. The output bases are subshifts of one compact shift, with a fixed formula for $c$ and a Borel family of invariant probabilities.
+\end{proposition}
+
+In a construction by successive approximations such as the Jewett--Krieger argument \cite{kr}, summable changes in old word frequencies ensure convergence. Even if each new frequency is rational, its limit could be irrational. We shall preserve every old distribution exactly.
+
+Consider two cyclic words $00\,|\,00$ and $11\,|\,11$. Interchanging their second halves preserves the counts of the two kinds of half. It creates the adjacent pairs $01$ and $10$, absent from the original words. This is the obstacle to mixing several possible replacements of orbit segments in prescribed proportions. We fix the beginning of every segment before making the choice. Then each short word starting in a segment is determined by that segment and the fixed beginning of the next one.
+
+\subsection{Finite distributions and their extensions}
+
+For a finite alphabet $P$, a subshift is a closed shift-invariant subset of $P^{\ZZ}$. A shift of finite type is defined by finitely many forbidden words. We say it has memory $d$ if words of length $d+1$ suffice to define it. It is mixing if between any two words in its language one can insert a connecting word of every sufficiently large length. In a mixing shift of memory $d\ge1$ the threshold can be chosen independently of the words of length at least $d$, by considering their end and start blocks of length $d$.
+
+Suppose a finite group $D$ acts by alphabet permutations on a nonempty mixing shift of finite type $M$. Denote by $\mathcal C_i(M)$ the vectors of probabilities of words of length $i$ under shift- and $D$-invariant probabilities on $M$. We record two facts.
+
+\begin{enumerate}
+\item $\mathcal C_i(M)$ is a rational polytope. First ignore $D$. Take $a\ge\max\{i,d+1,2\}$ and use the directed graph with edges the allowed $a$-words and vertices their prefixes and suffixes of length $a-1$. A stationary distribution on edges is a nonnegative circulation of total mass one. Subtracting a minimum edge weight along a directed cycle and repeating expresses it as a convex combination of normalized cycle circulations. Each cycle gives a periodic point, so the projected $i$-word vectors of these cycles generate the desired polytope before imposing symmetry. Averaging over $D$ gives the assertion.
+\item Every $v\in\mathcal C_i(M)$ is approximated by the word frequencies of single allowed words of every sufficiently large length. On a word of length $l$ count starts whose $i$ symbols lie inside the word and divide by $l$. Express $v$ as a convex combination of periodic distributions as above, including their translates. Use pieces of the respective periodic sequences with lengths proportional to their coefficients, joined by connectors of one fixed length. Subtract the total connector length before rounding, assigning the rounding error to one positive term. Only boundedly many starts are affected by the joins, rounding and incomplete periods, so the error tends to zero.
+\end{enumerate}
+
+Set $P_i=G_i\times\{0,1\}^i$ with the natural projections, and let $P_0$ consist of one symbol. The group acts by left multiplication on the first coordinate. Suppose $M_{i-1}$ is a $G_{i-1}$-invariant mixing shift of finite type over $P_{i-1}$. Its full inverse image $M$ over $P_i$ is again mixing of finite type. The linear map $P$ obtained by projecting the letters and discarding the last symbol satisfies
+\[
+         P\mathcal C_i(M)=\mathcal C_{i-1}(M_{i-1}).
+\]
+Indeed any invariant probability downstairs lifts by taking independent uniform new coordinates. For $i=1$ the old vector is the single number one.
+
+We write $\operatorname{ri}$ for interior taken in the affine hull. If $u\in\mathcal C_i(M)$ and $Pu$ lies in the relative interior downstairs, there are points $v$ arbitrarily close to $u$ in $\operatorname{ri}\mathcal C_i(M)$ with $Pv=Pu$. To see this, take any interior point upstairs. From its projection continue the segment through $Pu$ slightly beyond $Pu$, lift the far endpoint and interpolate. This gives an interior lift of $Pu$. If the projection already equals $Pu$, use the original point. Interpolate once more toward $u$. When $Pu$ is rational, rational points are dense in this interior slice. The affine hull is given by rational linear equations, and adjoining $Pv=Pu$ preserves this property.
+
+\subsection{Correcting a distribution while fixing its projection}
+
+By an equivariant name we mean a Borel map into a shift intertwining $R$ with the shift and left translations with their alphabet actions. We may work on invariant conull sets. A name over $P_i$ at $(z,g)$ is determined by $z$ and $[g]_i$, since its value at $(z,1_G)$ determines the entire $G$-orbit. The following step supplies both the exact correction and the uniformity needed later. All vector norms here are $\ell^1$ norms.
+
+\begin{lemma}\label{edit}
+In the preceding notation let $U$ be an equivariant name in $M$, with $i$-word law $u$. Suppose $Pu$ is rational and belongs to $\operatorname{ri}\mathcal C_{i-1}(M_{i-1})$. For any $0<\epsilon<1$ there are an invariant mixing shift of finite type $M_i\subset M$ and an equivariant name $U'$ in $M_i$ such that
+\begin{enumerate}
+\item the symbol at zero changes on a set of probability less than $\epsilon$,
+\item the $i$-word law $u'$ of $U'$ is rational, $Pu'=Pu$ and $u'\in\operatorname{ri}\mathcal C_i(M_i)$,
+\item for some $L$ every word of length $L$ in $M_i$ has $i$-word frequency vector within $\epsilon$ of $u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $C=\mathcal C_i(M)$, $A_0=\operatorname{aff}C$ and $\delta=\epsilon/4$. Choose $v\in\operatorname{ri} C$ within $\epsilon/32$ of $u$ with $Pv=Pu$. Choose the vertices $v_0,\ldots,v_a$ of a full-dimensional simplex in $A_0$ with $v$ in its relative interior, all in $C$ and within $\epsilon/16$ of $u$. In dimension zero use just $v$. The point
+\[
+                       w=(1-\delta)u+\delta v
+\]
+has projection $Pu$. For all $b,c_0,\ldots,c_a\in A_0$ sufficiently close to $u,v_0,\ldots,v_a$, respectively, the simplex with vertices
+\begin{equation}\label{simplex}
+                   (1-\delta)b+\delta c_j,\qquad 0\le j\le a,
+\end{equation}
+contains $w$ in its interior relative to $A_0$. This follows from continuity of the barycentric coordinates in a nondegenerate simplex. In dimension zero it is automatic. We now construct the distributions in \eqref{simplex}.
+
+\smallskip
+\noindent\emph{Cuts and boundaries.}
+Discard periodic base points. For a large integer $H$ choose a Borel set of cuts on the $V$-orbits with successive gaps in $[H,2H]$. Join points at nonzero time distance less than $H$. A countable separating binary code colors this graph properly by assigning to each point the shortest prefix distinguishing it from its finitely many neighbors. Process color classes in order, selecting all points with no previously selected neighbor. The resulting Borel maximal separated set comes within $H-1$ of every point, which proves the gap bounds in both directions.
+
+A column runs from a cut up to, and excluding, the next cut. Choose one allowed boundary word $\alpha$ of length $r\ge\max\{i,d,1\}$ and prescribe $[g]_i\alpha$ at each cut $(z,g)$. Use a fixed connector length $e$ that works between all allowed words of length at least $r$. A filling of a column of length $l$ begins with its prescribed word, then uses a connector, an allowed middle of length $l-r-2e$, and a connector to the next prescribed word. Require $H$ large enough for the middle to have length at least $r$. These fillings concatenate legally because the shared boundary word covers the memory of $M$.
+
+Count all $l$ starts in this column, completing the final $i-1$ starts with symbols of the next prescribed word. Denote the vector of counts divided by $l$ by $D$. It depends only on the filling and the next boundary word. In particular changing the next middle leaves $D$ unchanged. All choices can be made equivariantly by translating back by $[g]_i^{-1}$ at the initial cut, making choices in a fixed order, and translating forward.
+
+\smallskip
+\noindent\emph{Filling options.}
+For each $j$ and every length and pair of boundaries choose a filling with $D$ as close to $v_j$ as desired. This is possible by the periodic approximation above, since the prescribed words, connectors and crossing starts contribute $O((r+2e+i)/H)$ to the error. The $v_j$ are invariant under the alphabet action. Let $c_j$ be the $i$-word law obtained by using option $j$ throughout. It is as close to $v_j$ as desired. Indeed the law of any such name is the integral over the cut set of the vectors $lD$, with respect to the original probability restricted to that set. The translates of the cut sets of specified heights partition the space into levels, so the integral of $l$ there is one.
+
+For the default filling retain the original middle wherever it gives a legal filling with $\|D-u\|<\epsilon/8$, using new connectors. If this test fails use option zero. For large $H$ all options satisfy this same bound. The default name differs at zero from $U$ on a set of probability tending to zero as $H\to\infty$. Indeed the proportion occupied by boundaries and connectors is at most $(r+2e)/H$. Outside a set of probability tending to zero, every interval through the origin of length at least $H$ has original $i$-word frequencies within $\epsilon/16$ of $u$. This follows from the two-sided ergodic theorem applied to each of the finitely many word indicators. The two one-sided errors are $o(n)$ on intervals of length $n$, and any bounded short side contributes $O(1/n)$ after division by the total length. Changing the ends affects at most $r+2e+2i$ starts. Thus every position of a column failing the test belongs to the exceptional set for large $H$. In particular the default law $b$ tends to $u$, since the probability of changing any of $i$ consecutive symbols is at most $i$ times the probability at zero.
+
+Fix $H$ so large that the default change has probability below $\epsilon/4$, all filling bounds hold and \eqref{simplex} contains $w$ in its relative interior in $A_0$.
+
+\smallskip
+\noindent\emph{Exact interpolation.}
+Choose a rational $u'$ with $Pu'=Pu$ in that same interior, using rationality of the affine slice through $w$. For its barycentric coordinates $\theta_j$ we have
+\[
+                u'=(1-\delta)b+\delta\sum_{j=0}^{a}\theta_j c_j .
+\]
+To realize this equality, partition the base cuts into finitely many Borel types. A type records the height, both boundary words and the default and optional fillings, all computed with $g=1_G$ at the first cut. For any other initial $g$ the entire list is translated by $[g]_i$, since right multiplication by the cocycle commutes with left translation. Split each type in the base in proportions $1-\delta,\delta\theta_0,\ldots,\delta\theta_a$. The base is atomless by aperiodicity. Use the specified choice throughout each piece and for all initial group elements there.
+
+For each type and each initial group coordinate the vectors $lD$ for the choices are fixed. The same next boundary is used regardless of the decision for the following column. Integration over the split types and Haar probability therefore gives exactly $u'$. Since height is constant on each type, the fraction of positions assigned to optional fillings is $\delta$. Together with the default change this gives the first assertion.
+
+\smallskip
+\noindent\emph{A mixing constraint for the next step.}
+Take the finite directed graph whose vertices are the possible initial group coordinates in $G_i$. From $g$ to $g'$ admit all legal fillings of lengths $H$ through $2H$ with boundaries $g\alpha,g'\alpha$ satisfying $\|D-u\|<\epsilon/8$. The target boundary belongs to the next filling. There is at least one edge for each ordered pair and length. Expand each edge into a path spelling its filling. The graph is strongly connected and has cycles of lengths $H,H+1$ through a common vertex. Paths between any two vertices thus exist in all sufficiently large lengths. Its two-sided label shift $M^*$ is mixing, invariant under $G_i$ and contained in $M$.
+
+For any long word in $M^*$, whole columns give an average within $\epsilon/8$ of $u$. The two incomplete columns have total length at most $4H$ and there are at most $i-1$ lost final starts. In length $L$ the additional error is bounded by $(8H+2i)/L$. Choose $L>d+i$ large enough for the total to be below $\epsilon$. Define $M_i$ by allowing exactly the $L$-blocks of $M^*$. This finite type approximation is contained in $M$ and is mixing. Indeed the graph on overlapping $(L-1)$-blocks with these $L$-blocks as edges has paths of every sufficiently large length between any two vertices by mixing of $M^*$. It is invariant under the group because the word test is invariant.
+
+All the names used to define $b,c_j,u'$ belong to $M^*$. Hence $\mathcal C_i(M_i)$ contains \eqref{simplex} and is contained in $C$. This gives the required interior property of $u'$ and finishes the proof.
+\end{proof}
+
+\subsection{Passing to the model}
+
+\begin{proof}[Proof of Proposition~\ref{base}]
+Take a countable separating family of Borel sets in the base and list its indicators $\beta_1,\beta_2,\ldots$, repeating each infinitely often. Start with the constant name over $P_0$. At step $i$ append to the preceding name the original coordinate $g_i\in S_{N_i}$ and the bit $\beta_i(z)$ at zero, using their translates at all other positions. Apply Lemma~\ref{edit} with $\epsilon_i=2^{-i}$. Its projection hypothesis holds by induction. Thus the law $u'_i$ of the corrected $i$-words is rational and every later stage preserves it under projection.
+
+By summability, almost every point undergoes only finitely many corrections at zero. This property is invariant under $G$ and we impose it simultaneously at all integer translates. The limiting name in
+\[
+                      (G\times\{0,1\}^{\NN})^{\ZZ}
+\]
+is Borel and equivariant there. At zero all sufficiently late bits agree with $\beta_i(z)$. Repetition recovers $z$. With $z$ fixed, freeness on the group coordinate and equivariance distinguish every $g$. By the Borel inverse theorem this gives a measure isomorphism to the process.
+
+Let $\Omega$ be the support of its distribution $\xi$. At each level $i$ every projected limit name is in the closed $M_i$, as are all projections from $\Omega$. Each length-$i$ law at level $i$ equals $u'_i$ by stabilization and bounded convergence. In particular $\xi$ has only rational clopen values, since these finite cylinder distributions determine every clopen by finite unions and shifts.
+
+To see uniqueness of the invariant probability, let $\xi_1,\xi_2$ be shift-invariant on $\Omega$. At stage $i$ take the length $L_i$ of Lemma~\ref{edit}, choosing it with $L_i\ge 2i$. Integrating the internal frequency vectors gives $(1-(i-1)/L_i)$ times the respective $i$-word laws. Both integrals lie within $\epsilon_i$ of the same provisional law. The laws thus differ by at most $4\epsilon_i$ in $\ell^1$. Projecting to a shorter word at a lower level never increases this distance. Letting $i$ grow proves equality on all cylinders. Since $\xi$ has full support, any nonempty closed invariant set, supporting an invariant probability, is all of $\Omega$.
+
+The support is invariant under simultaneous left multiplication by $G$. Send a name $(g_n,d_n)_{n\in\ZZ}$ to
+\[
+          (x,g_0),\qquad x=(g_n^{-1}g_{n+1},d_n)_{n\in\ZZ}.
+\]
+Let $B$ be the space of these $x$, $S$ its shift, and $c(x)$ the first entry of $x_0$. The pair determines the whole name in both time directions. Left multiplication realizes the entire fiber over each $x$. This gives the required homeomorphism onto $B\times G$ with the stated skew action. The minimal zero-dimensional compact factor $B$ is infinite. Otherwise a return to a fiber would be a minimal translation of $G$ by one element, impossible on the nonabelian finite quotient $G_1$. Thus $B$ is Cantor. The invariant law on $G$ at zero is Haar. Each $1/N_j!$ is a clopen value, as are its multiples in $[0,1]$. Since $N_j\to\infty$, these exhaust the rationals in that interval.
+
+We detail the dependence on a parameter. Fix a Borel embedding of the common ambient base into $[0,1]$ and a countable separating family there. The cut algorithm uses Borel tests at finitely many translates for each prefix and then countably many color classes. At each step the shifts of finite type and their finite graphs range over countable sets. Integrals of jointly Borel bounded functions against the probability kernels are Borel, by the monotone class theorem.
+
+Here is a countable search implementing the interpolation. Choose a rational $v$ and rational simplex vertices by the strict interior and distance tests above, using rationality of the slice and of $C$. For each integer $H$ large enough to fit the connectors, choose the optional fillings minimizing the frequency errors in a fixed finite order after normalization at the initial cut. Test the default change, the filling bounds and strict containment of $w$ in \eqref{simplex}. All are Borel tests, and the proof gives a successful $H$. Use the first success, then the first admissible rational $u'$ and its uniquely determined barycentric coordinates. Split a type by quantiles of the fixed embedding on that type. For every specified cumulative mass the first threshold attaining it is Borel via rational thresholds and is exact by atomlessness. Null types may use the default choice. Use a fixed first sufficient $L$ in the last part of the lemma. This produces jointly Borel finite names. Their limit on the Borel set of convergence, extended arbitrarily elsewhere, gives a probability kernel $\xi$. Its support is Borel as a compact set because hitting an open set means giving it positive mass. Passing to the displayed continuous coordinates gives the asserted Borel dependence.
+\end{proof}
+
+\subsection{Choosing the probability system}
+
+To obtain the skew products in Proposition~\ref{base}, take one extra copy and blocks of $N_i$ copies, for $i\ge1$, of invertible mixing probability systems on atomless standard spaces. The copies in each block have the same law and transformation. Form their independent product. The group $G$ permutes the positions in each block and commutes with the transformation. Borel embed the coordinate spaces in $[0,1]$. Almost surely the entries in each block are distinct at all iterates. Sort the entries, retaining the extra copy unchanged. The sorted data form a factor $Z$, on which the map $V$ applies each transformation and sorts again. This procedure is invertible by using the inverse transformations.
+
+The permutation recording the original positions of the ranked entries gives the group coordinate. Conditional on the sorted data these permutations are independent uniform permutations by symmetry. Relabeling the positions multiplies on the left. Reordering the ranks after applying the transformation multiplies on the right by a permutation determined by the sorted data. This gives the measurable cocycle $b$ of Proposition~\ref{base}. The extra mixing copy ensures aperiodicity of the base, since on an atomless mixing system the fixed points of a nonzero power form a null set.
+
+At entropy zero let $D$ be the time-one map of the horocycle flow on the unit tangent bundle of a compact hyperbolic surface with normalized Haar probability. The flow is mixing of all orders \cite[Theorem 6.2 and the following observation]{kt}. Conjugating upper triangular unipotent matrices by positive diagonal matrices shows that the geodesic flow rescales horocycle time by any positive factor. In particular $D$ is measure isomorphic to $D^m$ for every positive integer $m$. Its entropy is finite. Indeed if $L>1$ is a Lipschitz bound, a net of mesh $\epsilon L^{-n}$ spans $n$ iterates at scale $\epsilon$, and on a compact smooth manifold the size of such a net grows at most polynomially in $L^n/\epsilon$. The entropy formula for $D^2$ now gives zero. Use $D\times D^{-1}$ in every copy. Exchanging its factors handles negative powers, so the product is measure isomorphic to all of its nonzero powers.
+
+For $0<h<\infty$ assign entropy $h/2$ to the extra copy and $h\,2^{-i-1}/N_i$ to each member of block $i$. For required entropy $a>0$ take the least $m$ with $\log m\ge a$. On $m$ symbols interpolate from a point mass to the uniform distribution. Entropy is continuous and strictly increasing along this segment, so the unique interpolation parameter depends Borelly on $a$. Use the two-sided Bernoulli shift of that law. For $h=\infty$ take fair binary shifts throughout. At every positive entropy the product is itself Bernoulli, by grouping the letters at each time. Mixing of all orders passes to the countable product by approximation by finite unions of cylinder rectangles. The entropy is the supremum of the entropies of the finite products, by approximation of finite measurable partitions in the increasing coordinate factors. The chosen entropies thus sum to $h$.
+
+The shifts above can all be coded in a fixed countable-alphabet sequence space. Use a disjoint summand for the zero-entropy system. The product laws are Borel kernels by their cylinder probabilities, and sorting and removing the exceptional orbits are Borel operations. Proposition~\ref{base} now gives a Borel family $(X_h,T_h,\mu_h)$ with $X_h=B_h\times G$. Here and below $T_h$ denotes the Cantor system before the extension to $Y$. Its left translations $L_\sigma(b,g)=(b,\sigma g)$ commute with it.
+
+For fixed $h$ suppress this subscript temporarily. Every nonzero power $T^p$ is strictly ergodic. Indeed $\mu$ is mixing and hence ergodic for $T^p$. Averaging the first $|p|$ translates of any $T^p$-invariant probability gives $\mu$. Extremality of $\mu$ among $T^p$-invariant probabilities forces each term to equal $\mu$. Full support now gives minimality. The variational principle \cite[Chapter 8]{wal} gives topological entropy $h$ for $T$.
+
+\subsection{Return times and the entropy parameter}\label{tags}
+
+The times we can use to test a $p$th power are multiples of $|p|$. We arrange that along these times we can still read every bit of the entropy. Enumerate the positive rational numbers as $(r_j)_{j\ge1}$ and put $\beta_j(h)=\mathbf 1_{\{r_j<h\}}$. Fix a function $j(s)$ on the positive integers such that
+\[
+              \{j(s):d\mid s\}=\{1,2,\ldots\}\qquad(d\ge1).
+\]
+For example, enumerate the pairs $(d,j)$ of positive integers and for each pair assign the value $j$ to the first unused positive multiple of $d$. Fill any remaining positions with one. Put
+\[
+      \tau_h(s)=2s+\beta_{j(s)}(h),\qquad M_{h,K,s}=h_{K,\tau_h(s)} .
+\]
+An equality $\tau_h(s)=\tau_k(t)$ determines $s=t$ and equality of the indicated bits. In particular, equality of the marks for every multiple $s$ of a given $d$ forces $h=k$, including the endpoints zero and infinity. For brevity write $M_{K,s}$ when $h$ is fixed.
+
+For $n>0$ put $T^n(b,g)=(S^nb,g c_n(b))$. Fix a sequence $s_m$ of positive integers in which each value occurs infinitely often.
+
+\Needspace{7\baselineskip}
+\begin{lemma}\label{returns}
+There are a point $b_*\in B$, distinct points $b_m^-,b_m^+$ tending to $b_*$, and strictly increasing positive integers $n_m$ such that
+\begin{align*}
+ S^{n_m}b_m^-&=b_m^+,& c_{n_m}(b_m^-)&\longrightarrow 1_G,\\
+  n_m&\equiv s_m\pmod{m!}.
+\end{align*}
+The only distinct points in
+\[
+             F_B=\{b_*\}\cup\{b_m^-,b_m^+:m\ge1\}
+\]
+on a common $S$-orbit are the indicated pairs. There are mutually disjoint clopen neighborhoods $U_m^\pm$ of $b_m^\pm$ avoiding $b_*$, with $U_m^+=S^{n_m}U_m^-$, such that every neighborhood of $b_*$ contains all but finitely many of these sets.
+\end{lemma}
+
+\begin{proof}
+Fix $b_*$. By Proposition~\ref{base} the forward $T^{m!}$-orbit of $T^{s_m}(b_*,1_G)$ is dense, as is every tail. Thus we can take $n_m=s_m+k m!$ arbitrarily large with $S^{n_m}b_*$ and $c_{n_m}(b_*)$ as close to $b_*$ and $1_G$ as we please. Take $n_m>n_{m-1}$ for $m>1$.
+
+Choose $b_m^-$ sufficiently close to $b_*$ to retain these approximations and avoid the countably many points on previously used orbits, including the orbit of $b_*$. Set $b_m^+=S^{n_m}b_m^-$. We can keep both points within $2^{-m}$ of $b_*$ and outside all neighborhoods already chosen. The two points are distinct by aperiodicity. Choose disjoint clopen neighborhoods in that same ball, avoiding $b_*$ and the earlier neighborhoods, with $U_m^+=S^{n_m}U_m^-$. At the same time require $c_{n_m}(b_m^-)$ to be within $2^{-m}$ of the identity in a fixed metric on $G$. This completes the induction.
+\end{proof}
+
+\section{An extension with paired visits}
+
+Work at a fixed entropy $h$ and keep the abbreviated notation of Section~\ref{tags}. Put $F=F_B\times G$ and
+\[
+          X_0=X\setminus\bigcup_{i\in\ZZ}T^{-i}F .
+\]
+This is a dense invariant $G_\delta$. Every point of the complement has at most two visits to $F$, counting all integer times. When there are two, the earlier visit is over $b_m^-$ and the later one over $b_m^+$ for a unique $m$.
+
+\subsection{The observable}
+We construct $f_K:X\setminus F\to D_K$ so that the visits over $b_m^-$ and $b_m^+$ yield the graph of $M_{K,s_m}$. On $U_m^-\setminus\{b_m^-\}$ take a locally constant positive integer $r(b)\ge m$ tending to infinity at $b_m^-$. One can use successive differences of decreasing clopen neighborhoods of the point. On
+\[
+  B\setminus\left(\{b_*\}\cup\bigcup_m (U_m^-\cup U_m^+)\right)
+\]
+take a locally constant positive integer $r(b)$ tending to infinity as $b\to b_*$. This last set is clopen relative to $B\setminus\{b_*\}$. In both regions define
+\[
+            f_K(b,g)=p^K_{r(b),\,g_{r(b)}(1)}.
+\]
+For $b\in U_m^+\setminus\{b_m^+\}$ use the rule
+\begin{equation}\label{pair}
+            f_K(b,g)=M_{K,s_m} f_K(T^{-n_m}(b,g)).
+\end{equation}
+The observable is continuous on its domain. For a sequence tending to $F$, the index used in the representative on the right, taken at the earlier point in \eqref{pair}, tends to infinity. At $b_*$ this uses $r\ge m$ and the fact that every fixed pair of neighborhoods misses $b_*$.
+
+\begin{lemma}\label{cluster}
+At every $x\in F$, the cluster set of $f_K$ along $X_0$ is $D_K$. If $x=(b_m^-,g)$, the joint cluster set of $f_K$ and $f_K\circ T^{n_m}$ is the graph of $M_{K,s_m}$.
+\end{lemma}
+
+\begin{proof}
+At $b_m^-$ approach through points of $U_m^-$ avoiding the countable union of the $S$-orbits of $F_B$. Their indices $r$ tend to infinity. Alter only the $r$th coordinate of $g$ so that the selected representative approximates any prescribed point of $D_K$. The altered elements converge to $g$. The joint conclusion follows from \eqref{pair}, and surjectivity of $M_{K,s_m}$ gives the assertion at $b_m^+$. To approach $b_*$ use the sets $U_m^-$ with $m\to\infty$ and the same choice of coordinates.
+\end{proof}
+
+\subsection{The underlying compactum}
+Write $P=A\times[-2,2]$. In the fixed ambient compact space $E=X\times P^{\ZZ}$ take
+\[
+  \gamma_K(x)=\big(x,(f_K(T^i x))_{i\in\ZZ}\big)\quad(x\in X_0),
+  \qquad Y_K=\cl{\gamma_K[X_0]} .
+\]
+The homeomorphism $(x,(u_i))\mapsto (Tx,(u_{i+1}))$ restricts to a homeomorphism $H_K$ on $Y_K$. Let $\pi_K$ be projection to $X$.
+
+\begin{proposition}\label{spaces}
+The spaces $Y_K$ are all homeomorphic, even across the different choices of entropy. Their components are the fibers of $\pi_K$. The lifted invariant probabilities can be matched by homeomorphisms between any two of these spaces, including systems at different entropies.
+\end{proposition}
+
+\begin{proof}
+For $x\in X$ let $I(x)=\{i:T^ix\in F\}$. Over $x$, each coordinate $u_j$ with $j\notin I(x)$ is forced to equal $f_K(T^j x)$ by continuity. If $I(x)=\{i\}$, the coordinate $u_i$ ranges freely over $D_K$ by Lemma~\ref{cluster}, applied after shifting by $i$. If $I(x)=\{i,j\}$ with $i<j$, then $j-i=n_m$ for a unique $m$ and the only further requirement is
+\begin{equation}\label{joint}
+                           u_j=M_{K,s_m} u_i .
+\end{equation}
+Indeed the joint cluster assertion realizes every pair in this graph, and all remaining coordinates then converge by continuity. The fibers are therefore singletons or copies of the connected space $D_K$. Since $X$ is totally disconnected, these are the components.
+
+Enumerate $\ZZ$ as $i_1,i_2,\ldots$ in order of nondecreasing absolute value. Set
+\[
+            C_r=T^{-i_r}F\setminus\bigcup_{s<r}T^{-i_s}F .
+\]
+For two distinct fixed visit times, the intersection of the corresponding inverse images of $F$ is either empty or a full $G$-fiber over an isolated point of each translated $F_B$. This follows from Lemma~\ref{returns} and strict increase of the $n_m$. Thus each $C_r$ is relatively clopen in $T^{-i_r}F$ and contains the translate of the fiber over $b_*$. It is a nowhere dense Cantor space, and their union is dense by minimality. The map
+\[
+       (x,(u_j))\longmapsto(x,u_{i_r})
+\]
+is a continuous bijection from $\pi_K^{-1}(C_r)$ onto $C_r\times D_K$ by \eqref{joint}. Compactness gives a homeomorphism. In a summable product metric the fiber diameters over $C_r$ tend uniformly to zero, since only coordinates with $|j|\ge |i_r|$ can vary. Lemmas~\ref{glue} and \ref{code} give a common homeomorphism type. This space has no isolated points since the singleton fibers form a dense copy of $X_0$, a space without isolated points. It is a cantoroid. The family above $\{b_*\}\times G$ alone precludes tameness.
+
+Fix $p\ne0$. Any nonempty closed $H_K^p$-invariant subset projects onto $X$ by minimality of $T^p$. It contains every singleton fiber, so it is the whole space. The unique invariant probability $\mu$ of $T^p$ projects to an atomless measure on $B$ by aperiodicity of $S^p$. Thus $X_0$ has full measure. Every $H_K^p$-invariant probability projects to $\mu$. Over $X_0$ the map $\gamma_K$ is a continuous inverse of the projection and intertwines the two homeomorphisms. It follows that the probability upstairs is uniquely determined as $\nu_K=(\gamma_K)_*\mu$, with full support. The probability system of $H_K^p$ is isomorphic to that of $T^p$. The variational principle transfers the entropy conclusion as well. For a fixed base the restrictions of all the $H_K$ to their singleton components are topologically conjugate.
+
+Finally $\mu$ is good, as for any strictly ergodic Cantor system \cite{akin}. Indeed, if one clopen has smaller measure than another, every sufficiently long orbit segment visits the first fewer times than the second by uniform convergence of continuous averages. Take a nonempty clopen section with return lengths that large, using aperiodicity to keep its first finitely many translates disjoint. Minimality bounds the return times above. Partition the section by the finitely many return words recording membership in both sets. In each column select as many levels in the second set as there are levels in the first. The selected union is clopen with the required measure. Proposition~\ref{base} gives the same rational clopen values at every entropy. All clopens upstairs are saturated by connected fibers. Lemma~\ref{glue} therefore matches the lifted measures even when the entropies differ.
+\end{proof}
+
+\subsection{Extending the permutations}
+
+\begin{proposition}\label{forward}
+If $K\cong L$, then $H_K\conj H_L$.
+\end{proposition}
+
+\begin{proof}
+Use $R$ and $\sigma=(\sigma_r)$ from Lemma~\ref{perm}. The base symmetry $L_\sigma$ preserves all visit times. For $x\in X_0$ approaching $F$ we have
+\begin{equation}\label{match}
+          d\big(f_L(L_\sigma x),R f_K(x)\big)\longrightarrow0 .
+\end{equation}
+On the regions using representatives directly this follows from the uniform estimate of Lemma~\ref{perm}. On the positive neighborhoods use $L_\sigma T^{-n_m}=T^{-n_m}L_\sigma$, \eqref{pair}, $M_{L,s_m}R=RM_{K,s_m}$ and equicontinuity of the family $(M_{L,s})_{s\ge1}$. The error is uniform as the index tends to infinity, even when $m$ varies.
+
+Take the closure of the pairs
+\[
+             (\gamma_K(x),\gamma_L(L_\sigma x)),\qquad x\in X_0,
+\]
+in $Y_K\times Y_L$. It projects onto both spaces. Above a point of $Y_K$ with base point $x$, the target has base point $L_\sigma x$. Its nonsingular coordinates are forced by this base point. At every $i\in I(x)$, \eqref{match} applied to the $i$th iterate forces the target coordinate to equal $Ru_i$. These formulas give uniqueness in both directions, since $R$ and $L_\sigma$ are invertible. The closed correspondence is therefore the graph of a homeomorphism. It is invariant under $H_K\times H_L$, giving the conjugacy.
+\end{proof}
+
+\section{Recovering return maps from orbit inclusion}
+
+For $x\in X$ write $C_K(x)=\pi_K^{-1}(x)$. If $i\in I(x)$, let $e^K_{x,i}:D_K\to C_K(x)$ be the parametrization by the $i$th coordinate. We will use the following elementary convergence. If $x_m\to x$, $i\in I(x_m)$ for every $m$, and $I(x)=\{i\}$, then
+\begin{equation}\label{param}
+                      e^K_{x_m,i}\longrightarrow e^K_{x,i}
+                    \quad\text{uniformly on }D_K.
+\end{equation}
+For if $z_m\to z$, every limit point of $e^K_{x_m,i}(z_m)$ has base $x$ and coordinate $i$ equal to $z$. These data determine a unique point. Compactness of $D_K$ gives the uniform assertion.
+
+Put
+\[
+  x_*=(b_*,1_G),\qquad x_m^-=(b_m^-,1_G),\qquad x_m^+=T^{n_m}x_m^- .
+\]
+Both sequences tend to $x_*$ by Lemma~\ref{returns}. The two sequences of parametrizations at coordinate zero converge uniformly to the same parametrization by \eqref{param}. The shift rule and \eqref{joint} give the exact identity
+\begin{equation}\label{iterate}
+      H_K^{n_m}e^K_{x_m^-,0}(z)=e^K_{x_m^+,0}(M_{K,s_m} z)\qquad (z\in D_K).
+\end{equation}
+
+\subsection{Reading a mark in a different system}
+
+We restore the entropy indices. Write $H_{h,K}$ for the map on $Y_{h,K}$, $I_h$ for the visit sets and $n_m(h)$ for the chosen return times. In formulas with two systems we use $x_m^\pm,x_*$ for the source points above and abbreviate their parametrizations by $e_m^\pm,e_*$. The base of the target is $X_k=B_k\times G$ with transformation $T_k$.
+
+\begin{lemma}\label{recover}
+Fix $s\ge1$ and let $m$ run through the indices with $s_m=s$. Suppose a homeomorphism $J:Y_{h,K}\to Y_{k,L}$ takes the two points
+\[
+                     e_m^-(z),\qquad e_m^+(M_{h,K,s}z)
+\]
+to the same $H_{k,L}$-orbit for every $z\in D_K$ and all sufficiently large such $m$. Then $K\cong L$ and $\beta_{j(s)}(h)=\beta_{j(s)}(k)$. The unique target time $a_m$ from the first image to the second is independent of $z$, and eventually
+\[
+                 a_m=n_{\ell(m)}(k),\qquad s_{\ell(m)}=s,\qquad
+                 \ell(m)\longrightarrow\infty.
+\]
+\end{lemma}
+
+\begin{proof}
+The homeomorphism $J$ carries components onto components. It induces a homeomorphism $\bar J:X_h\to X_k$ by the quotient property of the two projections. Put $y_m^\pm=\bar Jx_m^\pm$ and $y_*=\bar Jx_*$. The target exponent must satisfy
+\[
+                          T_k^{a_m} y_m^-=y_m^+ .
+\]
+Aperiodicity gives a single possible integer for the whole component. It is nonzero because $y_m^-\ne y_m^+$. Also $|a_m|\to\infty$. A bounded subsequence would give a constant nonzero return time of $y_*$ on a further subsequence.
+
+The target components over $y_m^-$ and $y_m^+$ have diameters bounded below for large $m$. Indeed the images under $Je_m^\pm$ of two distinct parameters tend to two distinct points under $Je_*$. A component whose visit times escape every fixed finite interval has diameter tending to zero by the product metric. Thus both $I_k(y_m^-)$ and $I_k(y_m^+)$ meet one fixed finite interval.
+
+Start with any infinite subsequence. Pass to a further one with fixed indices $i\in I_k(y_m^-)$ and $j\in I_k(y_m^+)$ and fixed sign $\epsilon$ of $a_m$. The two visits of $y_m^-$ at times $i$ and $a_m+j$ are eventually distinct. Hence
+\[
+             a_m+j-i=\epsilon n_{\ell(m)}(k),\qquad
+             \ell(m)\longrightarrow\infty .
+\]
+The $B_k$-coordinates of $T_k^i y_m^-$ and $T_k^j y_m^+$ are the two members of this pair of visits. Both tend to the distinguished point $b_*(k)$. Thus $S_k^i$ and $S_k^j$ send the same point, the $B_k$-coordinate of $y_*$, to $b_*(k)$. Aperiodicity gives $i=j$. In particular the target time has no additive error. Also $I_k(y_*)=\{i\}$ since $b_*(k)$ has no second visit.
+
+Let $\pr_i$ denote the $i$th label coordinate in the ambient product. The map
+\[
+                  R=\pr_i J e_*:D_K\longrightarrow D_L
+\]
+is a homeomorphism because that coordinate parametrizes the entire target component. The orbit identity with its common exponent $a_m$ and the pairing rule in the target give
+\[
+      \pr_i J e_m^+(M_{h,K,s}z)
+            = M_{k,L,s_{\ell(m)}}^\epsilon\big(\pr_i J e_m^-(z)\big).
+\]
+A negative exponent reads the earlier label from the later one by inverting the motion. If $s_{\ell(m)}$ were unbounded, a subsequence of the target motions would converge uniformly to the identity. The limit would give $R M_{h,K,s}=R$, impossible since $M_{h,K,s}$ moves points. We may thus pass to a further subsequence with $s_{\ell(m)}=t$ constant. Taking limits gives
+\[
+                      R h_{K,\tau_h(s)}=h_{L,\tau_k(t)}^\epsilon R .
+\]
+Lemma~\ref{code} gives $\epsilon=1$, $\tau_h(s)=\tau_k(t)$ and $K\cong L$. The equality of marks yields $s=t$ and agreement of the asserted bit. Every infinite subsequence admits such a further subsequence. The sign and index conclusions therefore hold eventually along the original sequence.
+\end{proof}
+
+Suppose $J$ carries $H_{h,K}^p$-orbits into $H_{k,L}^q$-orbits. Fix \emph{any} positive multiple $s$ of $|p|$. For $s_m=s$ the congruence $n_m(h)\equiv s\bmod m!$ implies $p\mid n_m(h)$ for large $m$. By \eqref{iterate} Lemma~\ref{recover} applies, and $q$ divides its exponent $a_m$. We obtain $K\cong L$ and agreement of the bit indexed by $j(s)$. Varying $s$ over the multiples of $|p|$ gives $h=k$ by Section~\ref{tags}. Taking $s=|p|$ now gives, for all sufficiently large such $m$,
+\[
+             0\equiv a_m=n_{\ell(m)}(k)
+                \equiv s_{\ell(m)}=|p|\pmod{|q|}.
+\]
+Here $\ell(m)\to\infty$ ensures $|q|\mid \ell(m)!$. Conversely, when $h=k$, $K\cong L$ and $q\mid p$, the conjugacy of Proposition~\ref{forward} takes every source orbit into a target orbit.
+
+If $J$ witnesses a positive speedup, each step of $H_{h,K}^p$ advances a positive number of $H_{k,L}^q$-steps. The return in \eqref{iterate} takes $n_m(h)/p$ steps of $H_{h,K}^p$. For a negative step the change in target time is the negative of the positive change at the predecessor. Thus $a_m$ has the sign of $q/p$. Lemma~\ref{recover} gives $a_m>0$, so $p/q$ must be a positive integer. The converse follows from the same conjugacy using the constant speedup $p/q$.
+
+A conjugacy of the powers gives positive speedups in both directions, forcing $p=q$. For $h=k$, $K\cong L$ and $p=q$, take powers of the original conjugacy.
+
+\section{A single measured space for the full family}\label{borel}
+
+We must put all the systems on one space by a joint Borel choice. Lemma~\ref{glue} by itself gives homeomorphisms one pair at a time.
+
+First use the common compact realization in Proposition~\ref{base}. The ambient base shift is
+\[
+      \mathcal B=(G\times\{0,1\}^{\NN})^{\ZZ}.
+\]
+On $\mathcal B\times G$ use the shift on the first factor and the multiplier read from coordinate zero as in that proposition. This is one ambient homeomorphism, with continuous inverse, restricting to $T_h$ on $X_h$. The $B_h$ form a Borel family of compact subsets of $\mathcal B$.
+
+The choices in Lemma~\ref{returns} can be made Borel in $h$. Use an enumeration of clopen cylinders in $\mathcal B$. To choose $b_*$ take successive nested clopens of diameter tending to zero meeting $B_h$. Require the return inequalities at $b_*$ with half the allowed radii, including membership in the open complement of the preceding clopens for the returned point. Search over integers in the specified congruence class. The strict conditions on $b_m^-$ then define a nonempty relatively open set containing $b_*$ before the orbit exclusions. Choose nested cylinders inside it, excluding successively the points of the countable list of forbidden orbits. Perfectness ensures a choice at every step. Membership in each chosen open set and exclusion of a given closed set from a compact cylinder section are Borel tests here, using the continuous ambient maps and the Borel family $B_h$. Take the first cylinders satisfying these tests and the diameter bounds. Choose $U_m^-$ from the same basis with $U_m^+=S_h^{n_m(h)}U_m^-$, testing its image as well. The integer functions $r$ in the observable can use the length of the common prefix with the distinguished point in a fixed separating clopen code, plus $m$ on $U_m^-$ and plus one near $b_*$. All these rules are jointly Borel.
+
+Write $\mathcal E=(\mathcal B\times G)\times P^{\ZZ}$ for the common ambient compact space of the graph closures, with the fixed homeomorphism $H$ given by the base map and the label shift. Both the regular domain and the graph map $\gamma_{h,K}$ there are Borel in all variables. Indeed the visit condition is a countable union of equalities in the base, the representative choices are discrete, and $q_K(a,v)$ varies continuously with $K$ by continuity of distance in the Hausdorff metric. The second-visit rule at a representative is $q_K(a,\phi_{\tau_h(s_m)}(v))$. Extend the graph map arbitrarily by one fixed value off its regular domain. Then
+\[
+                  \nu_{h,K}=(\gamma_{h,K})_*\mu_h,\qquad
+                  Y_{h,K}=\operatorname{supp}\nu_{h,K}
+\]
+are Borel in $(h,K)$ by integration and full support. In particular the entire compact set can be recovered by testing positive measure on basic open sets.
+
+Fix one member $(Y,\nu)$ of this family. Embed $\mathcal E$ in a proper coordinate face of another Hilbert cube $Q'$ and identify it with its image. Put $\mathcal H=\Homeo(Q')$ and
+\[
+          \mathcal H_Y=\{g\in\mathcal H:gY=Y,\ g_*\nu=\nu\}.
+\]
+By Proposition~\ref{spaces} there is a homeomorphism $Y\to Y_{h,K}$ transporting their probabilities. The two compacta are null $Z$-sets for ambient product measure. The extension theorem \cite[Theorem 4]{op} therefore gives an ambient homeomorphism extending the chosen map. The intrinsic probabilities have already been matched before applying the theorem. Thus
+\[
+         F_{h,K}'=\{g\in\mathcal H:gY=Y_{h,K},\ g_*\nu=\nu_{h,K}\}
+\]
+is a nonempty closed coset $g\mathcal H_Y$ with Borel graph.
+
+For open $U\subset\mathcal H$, the set of parameters for which $F_{h,K}'$ meets $U$ is analytic by projection. Its complement is the projection of the same graph restricted to $g\notin U\mathcal H_Y$, also analytic because $U\mathcal H_Y$ is open and the cosets are nonempty. The hitting test is Borel by analytic separation \cite[Section 14]{kech}. With a complete compatible metric on $\mathcal H$, recursively choose the first ball from a countable base meeting $F_{h,K}'$, of diameter below $2^{-j}$ at step $j$ and with closure inside the preceding ball. The centers converge to a Borel choice $g_{h,K}\in F_{h,K}'$.
+
+Define
+\[
+             T_{h,K}(y)=g_{h,K}^{-1}H g_{h,K}(y)\qquad(y\in Y).
+\]
+Every evaluation is Borel, and the same formula with $H^{-1}$ applies to the inverses. Evaluations on a countable dense subset of $Y$ give a Borel map into $\Homeo(Y,\nu)$. The restrictions of $g_{h,K}$ take singleton components precisely to singleton components. The conjugacies of Proposition~\ref{forward} preserve the indicated probabilities by unique ergodicity, giving measure-preserving witnesses to all positive instances of the three tests. The necessity argument allowed arbitrary homeomorphisms. This completes the proof of Theorem~\ref{main}.
+
+\Needspace{8\baselineskip}
+\section*{Acknowledgment}
+Zirun Nie proposed the research program on open problems in mathematical logic. Astra, an OpenAI Codex assistant, selected the fixed-space question, developed the constructions and proofs, checked the literature and the arguments, wrote and revised the manuscript, and wrote and ran the accompanying finite tests. The proof of the infinite-system assertions is given in the paper.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1bp}
+\setlength{\parsep}{1bp}
+\raggedright
+\bibitem{akin} E. Akin, \emph{Good measures on Cantor space}, \href{https://doi.org/10.1090/S0002-9947-04-03524-X}{Trans. Amer. Math. Soc. 357 (2005), 2681--2722}.
+\bibitem{ash} D. D. Ash, \emph{Topological speedups}, \href{https://arxiv.org/abs/1605.08446}{arXiv:1605.08446}, 2016.
+\bibitem{dai} X. Dai, W. Deng, Y. Shi, T. Wu and Y. Yang, \emph{The Borel complexity of conjugacy for minimal compact systems}, \href{https://arxiv.org/abs/2612.11836v1}{arXiv:2612.11836v1}, 2026.
+\bibitem{kt} A. Katok and J.-P. Thouvenot, \emph{Spectral properties and combinatorial constructions in ergodic theory}, \href{https://doi.org/10.1016/S1874-575X(06)80036-6}{Handbook of Dynamical Systems, Vol.~1B}, Elsevier, 2006, 649--743.
+\bibitem{kech} A. S. Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995.
+\bibitem{kechg} A. S. Kechris, \emph{Global Aspects of Ergodic Group Actions}, Mathematical Surveys and Monographs 160, American Mathematical Society, 2010.
+\bibitem{kr} W. Krieger, \emph{On unique ergodicity}, in Proceedings of the Sixth Berkeley Symposium on Mathematical Statistics and Probability, vol.~II, University of California Press, 1972, 327--346.
+\bibitem{mell} J. Melleray, \emph{Dynamical simplices and Borel complexity of orbit equivalence}, \href{https://arxiv.org/abs/1810.08374}{arXiv:1810.08374}, 2018.
+\bibitem{op} J. C. Oxtoby and V. S. Prasad, \emph{Homeomorphic measures in the Hilbert cube}, \href{https://doi.org/10.2140/pjm.1978.77.483}{Pacific J. Math. 77 (1978), 483--497}.
+\bibitem{peng} B. Peng, \emph{An anti-classification theorem for minimal homeomorphisms on the torus}, \href{https://arxiv.org/abs/2512.24031v1}{arXiv:2512.24031v1}, 2025.
+\bibitem{vej} B. Vejnar, \emph{Classification complexity of chaotic systems}, \href{https://doi.org/10.1017/bsl.2026.10158}{Bull. Symbolic Logic (2026)}. Numbering as in \href{https://arxiv.org/abs/2401.16983v2}{arXiv:2401.16983v2}.
+\bibitem{wal} P. Walters, \emph{An Introduction to Ergodic Theory}, Graduate Texts in Mathematics 79, Springer, 1982.
+\bibitem{ziel} J. Zielinski, \emph{The complexity of the homeomorphism relation between compact metric spaces}, \href{https://doi.org/10.1016/j.aim.2015.11.051}{Adv. Math. 291 (2016), 635--645}.
+\end{thebibliography}
+\end{document}
