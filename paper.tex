@@ -38,7 +38,7 @@
 \noindent\textbf{Abstract.}
 We answer a question of Dai, Deng, Shi, Wu and Yang by constructing a single compact metric space on which conjugacy of minimal homeomorphisms has the universal Polish group orbit degree. We fix a probability on this space as well. At each entropy, from zero to infinity, the full degree occurs among strictly ergodic models of one probability system mixing of all orders. The models depend jointly in a Borel way on the entropy and an input compactum. A homeomorphism carrying orbits of one power into orbits of another detects equality of the entropies, homeomorphism of the compacta and divisibility of the exponents. Two visits to a singular set record the input in a limiting map of a Hilbert cube. To keep the probability fixed we construct strictly ergodic models retaining a profinite action and realizing exactly the rational clopen values.
 
-\section{What the motion of a component can record}
+\section{Component dynamics and conjugacy invariants}
 
 Can conjugacy of minimal homeomorphisms on a single compact metric space be as complicated as the universal orbit relation of Polish group actions? Dai, Deng, Shi, Wu and Yang \cite[Theorem 1.1 and Section 7]{dai} established this degree when the space may vary and asked the fixed-space question. In their examples each nondegenerate connected component determines the input compactum. A construction of this kind faces an immediate obstacle on one space. A conjugacy invariant read from the topology of the space alone takes just one value.
 
@@ -323,7 +323,7 @@ For any long word in $M^*$, whole columns give an average within $\epsilon/8$ of
 All the names used to define $b,c_j,u'$ belong to $M^*$. Hence $\mathcal C_i(M_i)$ contains \eqref{simplex} and is contained in $C$. This gives the required interior property of $u'$ and finishes the proof.
 \end{proof}
 
-\subsection{Passing to the model}
+\subsection{Realization in the strictly ergodic model}
 
 \begin{proof}[Proof of Proposition~\ref{base}]
 Take a countable separating family of Borel sets in the base and list its indicators $\beta_1,\beta_2,\ldots$, repeating each infinitely often. Start with the constant name over $P_0$. At step $i$ append to the preceding name the original coordinate $g_i\in S_{N_i}$ and the bit $\beta_i(z)$ at zero, using their translates at all other positions. Apply Lemma~\ref{edit} with $\epsilon_i=2^{-i}$. Its projection hypothesis holds by induction. Thus the law $u'_i$ of the corrected $i$-words is rational and every later stage preserves it under projection.
@@ -500,7 +500,7 @@ Both sequences tend to $x_*$ by Lemma~\ref{returns}. The two sequences of parame
       H_K^{n_m}e^K_{x_m^-,0}(z)=e^K_{x_m^+,0}(M_{K,s_m} z)\qquad (z\in D_K).
 \end{equation}
 
-\subsection{Reading a mark in a different system}
+\subsection{Comparison of markings across systems}
 
 We restore the entropy indices. Write $H_{h,K}$ for the map on $Y_{h,K}$, $I_h$ for the visit sets and $n_m(h)$ for the chosen return times. In formulas with two systems we use $x_m^\pm,x_*$ for the source points above and abbreviate their parametrizations by $e_m^\pm,e_*$. The base of the target is $X_k=B_k\times G$ with transformation $T_k$.
 
@@ -598,7 +598,7 @@ Every evaluation is Borel, and the same formula with $H^{-1}$ applies to the inv
 
 \Needspace{8\baselineskip}
 \section*{Acknowledgment}
-Zirun Nie proposed the research program on open problems in mathematical logic. Astra, an OpenAI Codex assistant, selected the fixed-space question, developed the constructions and proofs, checked the literature and the arguments, wrote and revised the manuscript, and wrote and ran the accompanying finite tests. The proof of the infinite-system assertions is given in the paper.
+I proposed the research program on open problems in mathematical logic. Astra, an AI assistant from OpenAI, selected the fixed-space question, developed the constructions and proofs, checked the literature and the arguments, wrote and revised the manuscript, and wrote and ran the accompanying finite tests. The proof of the infinite-system assertions is given in the paper.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1bp}
