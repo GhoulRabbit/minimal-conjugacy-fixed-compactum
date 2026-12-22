@@ -10,7 +10,7 @@ python verify.py
 
 The [recorded output](verification.txt) is from Python 3.12.14. All comparisons use integers, exact rational arithmetic or finite sets. The tests cover finite identities and sample configurations. The topological, ergodic, limiting and Borel arguments have written proofs. There is no Lean certificate.
 
-## What the finite checks cover
+## Scope of the finite checks
 
 - **Lemma 2.1.** The program tests 1,667,391 pairs of integer mass vectors of equal total at most six on increasing rooted trees of at most five vertices. The reserve at each vertex is 61. The signed subtree transfers fit on both sides and leave equal residual amounts.
 - **Lemmas 3.1 and 3.2.** The checks evaluate the radial formula on rational samples and verify the directed paths for subdivision indices from 1 through 20. The letter and permutation identities include a noncommutative product of two symmetric groups on three letters. The extension theorem and the matching argument for general compacta are used in the paper.
