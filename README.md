@@ -4,13 +4,17 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 15 December 2026 · Version
 
 [Paper (PDF)](paper.pdf) · [TeX source](paper.tex) · [Citation file](CITATION.cff) · [Paper page](https://ghoulrabbit.github.io/minimal-conjugacy-fixed-compactum/)
 
-## Can conjugacy of minimal homeomorphisms on a single compact metric space realize the universal Polish group orbit degree?
+## Conjugacy of minimal homeomorphisms on a fixed compact space
+
+Can conjugacy of minimal homeomorphisms on a single compact metric space realize the universal Polish group orbit degree?
 
 Yes. Theorem 1.1 gives one compact metrizable space Y and one atomless probability ν of full support. For each entropy from zero through infinity, conjugacy of strictly ergodic homeomorphisms on Y preserving ν realizes the universal Polish group orbit degree, even within the models of a single probability system mixing of all orders. For orbit equivalence Corollary 1.2 gives the corresponding lower bound.
 
 [Xinan Dai, Wenhao Deng, Yingdong Shi, Tailin Wu and Yuchen Yang, Section 7, p. 21](https://arxiv.org/pdf/2612.11836v1#page=21) asked the fixed-space question after proving the universal degree with varying compact spaces. The question is unnumbered. The present space has a dense set of singleton components and every nondegenerate component is a Hilbert cube. [Benjamin Vejnar’s Question 1.2](https://arxiv.org/pdf/2401.16983v2#page=3) concerns the infinite-dimensional torus, a different space.
 
-## How do powers change the classification?
+## Classification of powers
+
+How do powers change the classification?
 
 For a nonempty compact subset K of the Hilbert cube and h ∈ [0, ∞], write T(h,K) for the homeomorphism. The assignment is jointly Borel. Fix another pair (k,L) and nonzero integers p and q. All three tests below require h = k and K homeomorphic to L. With these two requirements in place, the exact additional conditions are as follows.
 
@@ -24,7 +28,9 @@ The conditions are the same if the homeomorphism must preserve ν. At entropy ze
 
 The proof records the input in a limiting motion between two visits to a singular set. The directed paths of backward and forward limits recover both a return mark and the collapsed copy of K. Proposition 4.1 builds strictly ergodic models with a free profinite symmetry and exactly the rational clopen values. Lemma 4.2 fixes every earlier word distribution during the construction. This allows the same probability to be used at every entropy.
 
-## 在一个固定的紧度量空间上，极小同胚的拓扑共轭能否达到波兰群作用的通用轨道等价关系的复杂度？
+## 固定紧度量空间上极小同胚的拓扑共轭
+
+在一个固定的紧度量空间上，极小同胚的拓扑共轭能否达到波兰群作用的通用轨道等价关系的复杂度？
 
 可以。Dai、Deng、Shi、Wu、Yang 在论文第 7 节第 21 页提出了这个问题。定理 1.1 同时固定紧空间和一个满支撑无原子概率测度。对从零到无穷大的每个熵值，选定一个各阶混合的概率系统，只比较它在这个空间上的严格遍历模型，其拓扑共轭仍达到上述通用复杂度。推论 1.2 还给出轨道等价的相应下界。Vejnar 第 1.2 问指定了无限维环面，仍属另题。
 
@@ -38,7 +44,7 @@ The 26-page paper contains the mathematical proofs. The finite tests check 1,667
 
 Run python verify.py with Python 3.10 or later, the standard library and assertions enabled. To typeset the paper, run XeLaTeX twice on paper.tex with Times New Roman and TeX Gyre Termes Math installed.
 
-Zirun Nie proposed the research program on open problems in mathematical logic. Astra, an OpenAI Codex assistant, selected the fixed-space question, developed the constructions and proofs, checked the literature and the arguments, wrote and revised the manuscript, and wrote and ran the finite tests.
+I proposed the research program on open problems in mathematical logic. Astra, an AI assistant from OpenAI, selected the fixed-space question, developed the constructions and proofs, checked the literature and the arguments, wrote and revised the manuscript, and wrote and ran the finite tests.
 
 ## Citation
 
@@ -56,4 +62,4 @@ Zirun Nie. Universal conjugacy of minimal homeomorphisms on a fixed compact spac
 }
 ```
 
-PDF SHA-256 `e8b301be4611e4ba2fa00227f1bad1a2cc0bb0bab4f92e4414617d8fa0ac0f0d`
+PDF SHA-256 `ca051ce82b6fc353653c1d5b1d4f4a37538772562f6cede746cdc75d30c55c71`
